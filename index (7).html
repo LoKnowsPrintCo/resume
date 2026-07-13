@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lo Slabach — Resume</title>
+<meta name="description" content="Laura (Lo) Slabach — Program and lifecycle-communications professional. Completion, retention, and AI-supported engagement systems.">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --forest:#1a3a2a; --forest-deep:#12291d; --forest-mid:#2a5040;
+  --gold:#c9962f; --earth:#c4935a; --rust:#b5502f;
+  --paper:#faf6ef; --cream:#f2e9da; --ink:#1c1812; --muted:#6b5e4e;
+  --rule:rgba(26,58,42,.16);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:'Crimson Pro',Georgia,serif;
+  background:var(--cream); color:var(--ink);
+  line-height:1.55; -webkit-font-smoothing:antialiased;
+}
+.sheet{max-width:820px;margin:0 auto;background:var(--paper);padding:3.2rem 3rem 3.5rem;
+  box-shadow:0 1px 3px rgba(26,58,42,.08),0 12px 40px rgba(26,58,42,.07)}
+
+/* ---- toolbar (screen only) ---- */
+.bar{max-width:820px;margin:1.5rem auto .9rem;display:flex;gap:.55rem;flex-wrap:wrap;padding:0 3rem}
+.bar a{
+  font-family:'DM Mono',ui-monospace,monospace;font-size:.66rem;letter-spacing:.13em;
+  text-transform:uppercase;text-decoration:none;padding:.5rem .9rem;border-radius:2px;
+  border:1px solid var(--forest-mid);color:var(--forest);transition:.15s;
+}
+.bar a:hover{background:var(--forest);color:var(--paper)}
+.bar a.solid{background:var(--forest);color:var(--paper)}
+.bar a.solid:hover{background:var(--forest-deep)}
+
+/* ---- masthead ---- */
+.name{font-family:'Bebas Neue',Impact,sans-serif;font-size:clamp(2.6rem,6.5vw,3.6rem);
+  letter-spacing:.03em;line-height:.95;color:var(--forest-deep)}
+.tag{font-family:'DM Mono',monospace;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--rust);margin-top:.45rem}
+.contact{font-size:.9rem;color:var(--muted);margin-top:.75rem;line-height:1.75}
+.contact a{color:var(--forest-mid);text-decoration:none;border-bottom:1px solid var(--rule)}
+.contact a:hover{color:var(--rust)}
+.rule{height:2px;background:var(--gold);margin:1.5rem 0 1.6rem}
+
+/* ---- sections ---- */
+h2{font-family:'DM Mono',monospace;font-size:.66rem;letter-spacing:.26em;text-transform:uppercase;
+  color:var(--forest);margin:1.9rem 0 .85rem;padding-bottom:.4rem;border-bottom:1px solid var(--rule)}
+.summary{font-size:1.02rem;line-height:1.68}
+.summary p+p{margin-top:.7rem}
+.summary strong{color:var(--forest-deep);font-weight:600}
+
+.impact{list-style:none;margin-top:.2rem}
+.impact li{position:relative;padding-left:1.1rem;margin-bottom:.6rem;font-size:.97rem;line-height:1.6}
+.impact li::before{content:'';position:absolute;left:0;top:.62em;width:5px;height:5px;
+  background:var(--gold);border-radius:50%}
+.impact strong{color:var(--forest-deep);font-weight:600}
+
+.job{margin-bottom:1.5rem;break-inside:avoid}
+.job-head{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap}
+.job-title{font-size:1.06rem;font-weight:600;color:var(--forest-deep)}
+.job-org{font-weight:400;color:var(--forest-mid)}
+.job-date{font-family:'DM Mono',monospace;font-size:.66rem;letter-spacing:.1em;color:var(--muted);
+  white-space:nowrap;text-transform:uppercase}
+.job ul{list-style:none;margin-top:.45rem}
+.job li{position:relative;padding-left:1.1rem;margin-bottom:.38rem;font-size:.94rem;line-height:1.56}
+.job li::before{content:'—';position:absolute;left:0;color:var(--earth);font-size:.8rem;top:.05em}
+.job strong{color:var(--forest-deep);font-weight:600}
+
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:1.1rem;margin-top:.3rem}
+.skill-group h3{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--rust);margin-bottom:.4rem}
+.skill-group p{font-size:.9rem;line-height:1.62;color:var(--ink)}
+
+.edu p{font-size:.95rem;margin-bottom:.35rem}
+.edu .deg{font-weight:600;color:var(--forest-deep)}
+.edu .meta{font-family:'DM Mono',monospace;font-size:.64rem;letter-spacing:.08em;color:var(--muted)}
+.certs{font-size:.88rem;color:var(--muted);line-height:1.7}
+
+/* ================= PRINT / PDF: ATS-safe ================= */
+@media print{
+  @page{size:letter;margin:0.55in 0.65in}
+  body{background:#fff;color:#000;font-family:Georgia,'Liberation Serif',serif;font-size:9.5pt;line-height:1.33}
+  .bar{display:none !important}
+  .sheet{max-width:none;margin:0;padding:0;box-shadow:none;background:#fff}
+  .name{font-family:Georgia,serif;font-size:18pt;font-weight:700;letter-spacing:0;color:#12291d}
+  .tag{font-family:Georgia,serif;font-size:8pt;letter-spacing:.07em;color:#b5502f}
+  .contact{font-size:8.4pt;color:#333;line-height:1.5}
+  .contact a{color:#1a3a2a;border:none;text-decoration:none}
+  .rule{height:1.2pt;background:#c9962f;margin:6pt 0 7pt}
+  h2{font-family:Georgia,serif;font-size:8.4pt;letter-spacing:.13em;color:#1a3a2a;
+     margin:8pt 0 3.5pt;padding-bottom:1.5pt;border-bottom:.5pt solid #999;break-after:avoid}
+  .summary{font-size:9.4pt;line-height:1.36}
+  .summary p+p{margin-top:3pt}
+  .impact li,.job li{font-size:8.9pt;line-height:1.32;margin-bottom:1.6pt;padding-left:9pt}
+  .job{margin-bottom:6pt;break-inside:avoid}
+  .job ul{margin-top:2pt}
+  .job-title{font-size:9.6pt}
+  .job-date{font-family:Georgia,serif;font-size:8pt;color:#555}
+  .skills{grid-template-columns:1fr 1fr 1fr;gap:8pt;margin-top:1pt}
+  .skill-group p{font-size:8.1pt;line-height:1.32}
+  .skill-group h3{font-family:Georgia,serif;font-size:8pt}
+  .edu p{font-size:8.8pt;margin-bottom:2pt}
+  .certs{font-size:7.9pt;line-height:1.4}
+  a{color:#000;text-decoration:none}
+}
+</style>
+</head>
+<body>
+
+<nav class="bar">
+  <a class="solid" href="Lo_Slabach_Resume.pdf" download>⤓ Download PDF</a>
+  <a href="https://loknowsprintco.github.io/portfolio/">Portfolio</a>
+  <a href="https://www.linkedin.com/in/laura-slabach-465544131">LinkedIn</a>
+  <a href="mailto:laura.pauw@gmail.com">Email</a>
+</nav>
+
+<main class="sheet">
+
+  <header>
+    <h1 class="name">Laura (Lo) Slabach</h1>
+    <p class="tag">Program Management · Lifecycle Communications · Completion &amp; Retention</p>
+    <p class="contact">
+      Middlebury, IN &nbsp;·&nbsp; laura.pauw@gmail.com &nbsp;·&nbsp; (574) 849-6351<br>
+      Portfolio: <a href="https://loknowsprintco.github.io/portfolio/">loknowsprintco.github.io/portfolio</a>
+      &nbsp;·&nbsp;
+      LinkedIn: <a href="https://www.linkedin.com/in/laura-slabach-465544131">/in/laura-slabach-465544131</a>
+    </p>
+  </header>
+
+  <div class="rule"></div>
+
+  <section class="summary">
+    <p>Program and lifecycle-communications professional with a master's in counseling who builds AI-supported learning experiences, engagement systems, and behavior-change interventions. Combines behavioral psychology, data synthesis, and AI workflow design to move people from enrollment to completion — and to design the interventions that pull back the ones who go quiet.</p>
+    <p>Operates an AI-first model: agents own the repeatable cadence; human judgment owns tone, escalation, and the student who is stuck. Currently inside The Uncommon Business's A2A Spring 2026 cohort and <strong>86% through Superhuman Work</strong>, where an unassigned completion intervention was <strong>adopted by TUB's Student Success team into cohort programming</strong>.</p>
+  </section>
+
+  <h2>Selected Impact</h2>
+  <ul class="impact">
+    <li><strong>Built a completion intervention the organization shipped.</strong> Authored the A2A Catch-Up Study Guide for students who had fallen behind; featured in live class as a weekly win, then adopted by TUB's Student Success team as a catch-up prompt for the full cohort.</li>
+    <li><strong>Ran a comms cadence with zero missed touchpoints.</strong> 30 consecutive days of daily published content, self-imposed and unsupervised, followed by a documented three-phase ramp (First Rep → Format Lock → Breakout).</li>
+    <li><strong>Drove a measured engagement lift.</strong> 22.7K → 92.1K trailing 28-day views and 356 → 1,851 new follows in 20 days. 94% of views from non-followers. No paid reach.</li>
+    <li><strong>Diagnosed a drop-off pattern in program data.</strong> Published a participation analysis of 3,300+ cohort members; documented a 10.2% posting rate, mapped it to the 90/9/1 pattern, then segmented the behavior the aggregate was hiding.</li>
+  </ul>
+
+  <h2>Experience</h2>
+
+  <div class="job">
+    <div class="job-head">
+      <div class="job-title">Founder <span class="job-org">· Lo Knows Print Co LLC</span></div>
+      <div class="job-date">Feb 2026 – Present</div>
+    </div>
+    <ul>
+      <li>Own end-to-end lifecycle communications for a community of late-diagnosed ADHD/AuDHD women: content cadence, keyword-triggered automated DM sequences, email via Flodesk, and product messaging.</li>
+      <li><strong>Executed a 30-day daily publishing cadence with zero missed days</strong>, then iterated through a documented three-phase growth ramp; grew from zero to <strong>92.1K trailing 28-day views</strong>, 94% discovery from non-followers, with no paid spend.</li>
+      <li>Designed and operate an <strong>AI-first product development workflow</strong> (Claude, Replit, GitHub Pages, Wispr Flow, Canva, Flodesk) to prototype, launch, and iterate digital products independently — supervising automation rather than hand-writing every message.</li>
+      <li>Ran a sentiment analysis across 66 posts to monitor community health (≈85% positive, ≈3% negative) and actively moderated tone — setting caption voice and replying personally to keep the space safe enough for members to disclose a new diagnosis publicly.</li>
+      <li>Designed and launched <strong>Find Your Story</strong>, a guided self-interview product: owned research, UX, prompt architecture, visual design, the Replit build, pricing, and launch. Rebuilt from a static PDF into an interactive sequence on the thesis that the container, not the content, was the friction.</li>
+    </ul>
+  </div>
+
+  <div class="job">
+    <div class="job-head">
+      <div class="job-title">A2A Spring 2026 Cohort &amp; Superhuman Work <span class="job-org">· The Uncommon Business</span></div>
+      <div class="job-date">May 2026 – Present</div>
+    </div>
+    <ul>
+      <li>Currently <strong>86% through Superhuman Work</strong> (self-paced) while completing the 12-week A2A program concurrently.</li>
+      <li>Published a cohort participation analysis covering <strong>3,300+ active members</strong>; documented a 10.2% posting rate and mapped engagement against the 90/9/1 community participation pattern.</li>
+      <li>Segmented members by behavioral language rather than activity volume, surfacing distinct disengagement clusters that aggregate metrics concealed.</li>
+      <li>Authored <strong>The Readiness Gap</strong> — an essay naming three dropout profiles and identifying where in the 12-week arc each one exits.</li>
+      <li>Built <strong>TARS (AI Readiness Scale)</strong>, a behavioral scoring framework grounded in Prochaska &amp; DiClemente's Transtheoretical Model and Rogers' Diffusion of Innovations; designed for validation against real completion data.</li>
+      <li>Built the <strong>A2A Catch-Up Study Guide</strong> (9 pages, synthesized from every class and bonus transcript) as a low-shame re-entry path for students who had fallen behind. <strong>Adopted by TUB's Student Success team into cohort programming.</strong></li>
+      <li>Founded <strong>nd-ai-lab</strong>, a member-led Slack channel for neurodivergent students; eleven members joined the first afternoon. Co-anchored to distribute the moderation load from day one.</li>
+    </ul>
+  </div>
+
+  <div class="job">
+    <div class="job-head">
+      <div class="job-title">Circulation Specialist <span class="job-org">· Middlebury Public Library</span></div>
+      <div class="job-date">Nov 2022 – Nov 2025</div>
+    </div>
+    <ul>
+      <li>Owned the patron mailer: <strong>automated email and text notice sequences to the full patron base</strong> — new-account onboarding, holds, overdue notices — plus print inserts and mass-message materials.</li>
+      <li>Owned the message itself: tone, timing, and whether a patron who was already behind felt nudged or scolded.</li>
+      <li>Tracked postage, supply, and volume data against notice performance and used the numbers to argue for automated renewals — <strong>changing a standing library policy.</strong></li>
+      <li>Translated complex technology, policy, and services into clear guidance calibrated to each patron's comfort level; supported the Circulation Supervisor on scheduling, daily operations, and staff orientations.</li>
+      <li>Independently ran a voluntary MBTI/DISC exercise across a 15-person staff and mapped results to a team grid that stayed in use for years — cross-functional influence with no positional authority.</li>
+    </ul>
+  </div>
+
+  <div class="job">
+    <div class="job-head">
+      <div class="job-title">Co-Owner &amp; Front-of-House Manager <span class="job-org">· 41 Degrees North Restaurant &amp; Bar</span></div>
+      <div class="job-date">Jan 2014 – Feb 2022</div>
+    </div>
+    <ul>
+      <li>Co-built and operated a restaurant from zero with no prior industry experience; scaled to <strong>$700K–$1M in annual revenue</strong> across eight years.</li>
+      <li>Directly managed 10 of a 25-person staff; owned hiring, training, scheduling, and culture. In an industry that turns over most of its people annually, <strong>most front-of-house staff stayed three to four years; two were with us from opening to close.</strong></li>
+      <li>Operated in permanent surge — no off-season, no recovery window — while owning financial records, legal compliance, employee files, and POS data.</li>
+      <li>Owned all customer-facing communications (website, menus, signage, social) and served as the sole technical infrastructure for the building — systems, network, POS — for eight years.</li>
+      <li>Closed the business in Feb 2022 to protect family capacity ahead of a second child.</li>
+    </ul>
+  </div>
+
+  <div class="job">
+    <div class="job-head">
+      <div class="job-title">Programming &amp; Volunteer Coordinator <span class="job-org">· Garfield County Libraries, CO</span></div>
+      <div class="job-date">Oct 2012 – Mar 2015</div>
+    </div>
+    <ul>
+      <li>Designed and launched a district-wide volunteer program from scratch across six branches, customizing structure to each branch's community.</li>
+      <li>Coordinated district-wide programming and managed press distribution to newspapers, television, and community partners; promoted across three progressive roles. Final period worked remotely from Indiana.</li>
+    </ul>
+  </div>
+
+  <h2>Core Competencies</h2>
+  <div class="skills">
+    <div class="skill-group">
+      <h3>Program &amp; Operations</h3>
+      <p>Lifecycle comms cadence (email &amp; SMS) · Completion &amp; retention strategy · Non-login and re-engagement interventions · Funnel conversion &amp; upsell messaging · Curriculum collaboration · Student support &amp; blocker removal · SOP and process documentation</p>
+    </div>
+    <div class="skill-group">
+      <h3>AI &amp; Product</h3>
+      <p>AI-first workflow design · Automation supervision · Prompt architecture · Claude · Replit · GitHub Pages · Wispr Flow · Flodesk · Canva · Slack community operations</p>
+    </div>
+    <div class="skill-group">
+      <h3>Research &amp; Analysis</h3>
+      <p>Engagement data analysis · Behavioral segmentation · Journey mapping · Adult learning &amp; behavior change (Transtheoretical Model) · Sentiment analysis · Original framework design · 1-on-1 and group facilitation</p>
+    </div>
+  </div>
+
+  <h2>Education</h2>
+  <div class="edu">
+    <p><span class="deg">M.S., Counseling &amp; Counselor Education</span> · Indiana University, Bloomington <span class="meta">2010–2012 · GPA 3.85</span></p>
+    <p><span class="deg">B.A., Psychology &amp; Sociology</span> (double major) · Indiana University, Bloomington <span class="meta">2006–2010 · GPA 3.5</span></p>
+    <p class="certs">Clinical counseling internships (2011–2012): Youth Services Bureau of Monroe County (residential, ages 8–17); Bloomington Meadows Hospital (40-bed acute inpatient and adolescent outpatient).<br>
+    Certifications — Active: Adult &amp; Infant CPR/AED. Inactive: Nationally Certified Counselor (NCE) · Nonviolent Crisis Intervention · Wilderness First Aid.</p>
+  </div>
+
+</main>
+</body>
+</html>
